@@ -1,0 +1,26 @@
+{
+  "name": "biznetx-customer-browser",
+  "version": "0.1.0-preview.1",
+  "description": "Browser device signal collector for BX Customer",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./collector.d.ts",
+      "import": "./collector.js"
+    }
+  },
+  "types": "./collector.d.ts",
+  "sideEffects": false,
+  "files": [
+    "collector.js",
+    "collector.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NickChc/bx_customer_browser_sdk.git"
+  },
+  "license": "MIT"
+}
