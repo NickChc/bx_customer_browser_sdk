@@ -22,8 +22,35 @@ function dimension(value) {
   return Number.isInteger(value) && value > 0 && value <= 32768;
 }
 
+// Check specific families first because Edge includes Chrome and iOS includes Mac tokens.
+const browsers = [
+  [/Edg(?:e|A|iOS)?\//, 'edge'],
+  [/Firefox\/|FxiOS\//, 'firefox'],
+  [/Chrom(?:e|ium)\/|CriOS\//, 'chromium'],
+  [/Version\/.*Safari\//, 'safari'],
+];
+const platforms = [
+  [/Android/, 'android'],
+  [/iPhone|iPad|iPod/, 'ios'],
+  [/CrOS/, 'chromeos'],
+  [/Windows/, 'windows'],
+  [/Macintosh/, 'macos'],
+  [/Linux/, 'linux'],
+];
+
 function signals() {
   return {
+    profile: read(
+      () => {
+        const ua = navigator.userAgent;
+        const family = browsers.find(([pattern]) => pattern.test(ua))?.[1];
+        const platform = platforms.find(([pattern]) => pattern.test(ua))?.[1];
+        const cores = navigator.hardwareConcurrency;
+        if (!family || !platform || !Number.isInteger(cores) || cores < 1) return null;
+        return { family, platform, cores: Math.min(32, cores) };
+      },
+      (value) => value !== null,
+    ),
     webDriver: read(
       () => navigator.webdriver,
       (v) => typeof v === 'boolean',
@@ -80,7 +107,7 @@ export async function identify(options) {
       // Send the origin alone so the first-party server can enforce its CSRF check.
       referrerPolicy: 'origin',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ version: 1, challengeId, signals: signals() }),
+      body: JSON.stringify({ version: 2, challengeId, signals: signals() }),
       signal: controller.signal,
     });
     if (

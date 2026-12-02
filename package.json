@@ -1,6 +1,6 @@
 {
   "name": "biznetx-customer-browser",
-  "version": "0.1.0-preview.1",
+  "version": "0.1.0-preview.2",
   "description": "Browser device signal collector for BX Customer",
   "type": "module",
   "exports": {

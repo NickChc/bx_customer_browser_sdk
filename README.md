@@ -4,7 +4,7 @@ Collect device signals on demand for a single action in a web application. The E
 
 ## Use the collector
 
-Install the SDK from the release tarball with `npm install ./biznetx-customer-browser-0.1.0-preview.1.tgz`. To create the tarball from this checkout, run `npm pack`.
+Install `npm install --save-exact biznetx-customer-browser@0.1.0-preview.2` after publication. For a local checkout, run `npm pack` and install the resulting tarball with `npm install ./biznetx-customer-browser-0.1.0-preview.2.tgz`. This version requires a receiver and first-party relay that accept submission version 2. The published preview.1 continues to use version 1.
 
 ```js
 import { identify } from 'biznetx-customer-browser';
@@ -22,4 +22,4 @@ See the [application integration guide](https://bx-customer.imonline.tv/docs/app
 
 ## Maintain the downloadable module
 
-`collector.js` is the source for both the package and the standalone v1 module. When updating the website download, copy `collector.js` directly from the tested SDK tarball into the frontend's `public/device/v1/collector.js` and run the frontend device collector browser tests. This preserves the first-party download for applications that do not use npm.
+Version 2 also sends a coarse browser family, platform family and CPU count capped at 32 when all three are available. The user-agent string stays on the client. A missing characteristic sends a null profile. Mirror the packaged `collector.js` at `public/device/v2/collector.js` for the standalone download. Keep the existing v1 download for older relays.
