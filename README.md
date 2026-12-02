@@ -4,7 +4,7 @@ Collect device signals on demand for a single action in a web application. The E
 
 ## Use the collector
 
-Install `npm install --save-exact biznetx-customer-browser@0.1.0-preview.2` after publication. For a local checkout, run `npm pack` and install the resulting tarball with `npm install ./biznetx-customer-browser-0.1.0-preview.2.tgz`. This version requires a receiver and first-party relay that accept submission version 2. The published preview.1 continues to use version 1.
+Install `npm install --save-exact biznetx-customer-browser@0.1.0` after publication. For a local checkout, run `npm pack` and install the resulting tarball with `npm install ./biznetx-customer-browser-0.1.0.tgz`. This version requires a receiver and first-party relay that accept submission version 2. When upgrading from 0.1.0-preview.1, update the receiver and relay first.
 
 ```js
 import { identify } from 'biznetx-customer-browser';
